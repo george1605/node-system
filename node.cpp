@@ -3,6 +3,13 @@
 #include "matrix.h"
 #include <print>
 
+void test_matrix()
+{
+    SparseMatrixNode m(4, 4);
+    m.insert(2, 1, 3.4f);
+    std::print("Value at (2, 1): {}\n", m[2, 1]);
+}
+
 int main()
 {
     Node* node = new ArrayNode<int>(10);
@@ -17,5 +24,6 @@ int main()
     pfs.second = 3.14;
     std::print("PreventFalseSharing first: {}\n", pfs.first);
     std::print("Size of PreventFalseSharing: {}\n", sizeof(pfs));
+    test_matrix();
     return 0;
 }
