@@ -22,6 +22,7 @@ enum class NodeType {
     Graph,
     HashTable,
     Trie,
+    Matrix,
     Other
 };
 
@@ -220,32 +221,5 @@ public:
     bool contains(uint64_t key) const {
         std::size_t index = hashFunction(key);
         return used.test(index);
-    }
-};
-
-
-// cursed but i don't care rlly
-template<class T>
-requires std::derived_from<T, Node>
-
-class RefCounted : public T {
-protected:
-    ~RefCounted() = default;
-private:
-    std::atomic<std::size_t> refCount;
-public:
-    RefCounted() : refCount(1) {}
-
-    void addRef() { refCount.fetch_add(1, std::memory_order_relaxed); }
-    void release() {
-        if (refCount.fetch_sub(1, std::memory_order_acq_rel) == 1) {
-            delete this;
-        }
-    }
-
-    T& get() { return *this; }
-    T& acquire() {
-        addRef();
-        return static_cast<T&>(*this);
     }
 };
